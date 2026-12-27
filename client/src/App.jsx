@@ -1,76 +1,74 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import Certificates from './pages/Certificates.jsx';
-import Contact from './pages/Contact.jsx';
-import Home from './pages/Home.jsx';
-import Projects from './pages/Projects.jsx';
-import Footer from './components/Footer.jsx';
-import IntroOverlay from './components/IntroOverlay.jsx';
-import MatrixRain from './components/MatrixRain.jsx';
-import Navbar from './components/Navbar.jsx';
-import { IntroContext } from './context/IntroContext.js';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import PillNav from './components/PillNav.jsx';
+import Hero from './components/Hero.jsx';
+import Work from './components/Work.jsx';
+import Capabilities from './components/Capabilities.jsx';
+import Journey from './components/Journey.jsx';
+import About from './components/About.jsx';
+import Certifications from './components/Certifications.jsx';
+import Contact from './components/Contact.jsx';
+import Marquee from './components/fx/Marquee.jsx';
+import Preloader from './components/fx/Preloader.jsx';
+import Toast from './components/fx/Toast.jsx';
+import { toolkit } from './data/fallbackData.js';
 
-function PortfolioRoutes() {
-  const location = useLocation();
-  const [phase, setPhase] = useState('done');
-  const [hasDecoded, setHasDecoded] = useState(false);
-  const introAttempted = useRef(false);
-  const startDecode = useCallback(() => {
-    setHasDecoded(true);
-    setPhase('decode');
-  }, []);
-  const finishIntro = useCallback(() => setPhase('done'), []);
-  const skipIntro = useCallback(() => setPhase('skipped'), []);
-
+function LandingPage({ scrollTo }) {
   useEffect(() => {
-    if (location.pathname !== '/' && location.pathname !== '/home.exe') return;
-    if (introAttempted.current) return;
-    introAttempted.current = true;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    try {
-      if (window.sessionStorage.getItem('portfolio-intro-seen') === 'true') return;
-      window.sessionStorage.setItem('portfolio-intro-seen', 'true');
-    } catch (error) {
-      console.warn('Session storage is unavailable; the intro will play this visit only.', error);
-    }
-
-    setPhase('boot');
-  }, [location.pathname]);
+    if (!scrollTo) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [scrollTo]);
 
   return (
-    <IntroContext.Provider value={{ phase, hasDecoded }}>
-      <div className="relative flex min-h-screen flex-col">
-        <MatrixRain className="matrix-background" />
-        <Navbar />
-        <main className="relative z-10 flex-1">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/home.exe" element={<Home />} />
-            <Route path="/projects.sys" element={<Projects />} />
-            <Route path="/certs.dat" element={<Certificates />} />
-            <Route path="/contact.sh" element={<Contact />} />
-            <Route path="*" element={<Navigate to="/home.exe" replace />} />
-          </Routes>
-        </main>
-        <Footer />
-        {(phase === 'boot' || phase === 'decode') && (
-          <IntroOverlay
-            onDecode={startDecode}
-            onFinish={finishIntro}
-            onSkip={skipIntro}
-          />
-        )}
-      </div>
-    </IntroContext.Provider>
+    <>
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"
+      >
+        Skip to projects
+      </a>
+
+      <Preloader />
+      <PillNav />
+
+      <main>
+        <Hero />
+
+        {/* Blue & ice-blue ticker ribbon */}
+        <section
+          aria-label="Tools I use"
+          className="relative mt-14 overflow-hidden border-y border-blue-100 bg-accent-soft py-4 md:mt-20"
+        >
+          <Marquee items={toolkit} />
+        </section>
+
+        <Work />
+        <Capabilities />
+        <Journey />
+        <About />
+        <Certifications />
+      </main>
+
+      <Contact />
+      <Toast />
+    </>
   );
 }
 
 export default function App() {
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <PortfolioRoutes />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/home.exe" element={<LandingPage scrollTo="top" />} />
+        <Route path="/projects.sys" element={<LandingPage scrollTo="work" />} />
+        <Route path="/certs.dat" element={<LandingPage scrollTo="certifications" />} />
+        <Route path="/contact.sh" element={<LandingPage scrollTo="contact" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </BrowserRouter>
   );
 }

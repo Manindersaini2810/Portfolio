@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="pd-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E8F0FE" />
+    </linearGradient>
+    <pattern id="pd-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#1D4ED8" fill-opacity="0.1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#pd-bg)" />
+  <rect width="800" height="500" fill="url(#pd-dots)" />
+
+  <!-- Droplet + Pulse logo -->
+  <g transform="translate(158, 196)">
+    <rect width="108" height="108" rx="28" fill="#0F2964" />
+    <path d="M54 22C54 22 30 48 30 64a24 24 0 0 0 48 0c0-16-24-42-24-42Z" stroke="#60A5FA" stroke-width="4.5" stroke-linejoin="round" fill="#1D4ED8" fill-opacity="0.35" />
+    <path d="M35 64h10l5-10 7 19 6-9h10" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <text x="298" y="250" fill="#0F1E3D" font-family="Inter, system-ui, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.6">predict_diabetes</text>
+  <text x="301" y="284" fill="#1D4ED8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" letter-spacing="2">RANDOM FOREST · PYTHON ML</text>
+</svg>

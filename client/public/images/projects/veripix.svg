@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="vp-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2964" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <pattern id="vp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#vp-bg)" />
+  <rect width="800" height="500" fill="url(#vp-grid)" />
+
+  <!-- Pixel / Eye aperture logo -->
+  <g transform="translate(226, 196)">
+    <rect x="0" y="0" width="108" height="108" rx="28" fill="#FFFFFF" />
+    <!-- Scan corners -->
+    <path d="M24 38V28a4 4 0 0 1 4-4h10M70 24h10a4 4 0 0 1 4 4v10M84 70v10a4 4 0 0 1-4 4H70M38 84H28a4 4 0 0 1-4-4V70" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Eye shape -->
+    <path d="M22 54s12-20 32-20 32 20 32 20-12 20-32 20-32-20-32-20Z" stroke="#0F2964" stroke-width="4.5" stroke-linejoin="round" />
+    <!-- Pixel pupil -->
+    <rect x="46" y="46" width="16" height="16" rx="4" fill="#1D4ED8" />
+    <rect x="64" y="38" width="7" height="7" rx="1.5" fill="#60A5FA" />
+  </g>
+
+  <text x="366" y="256" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.5">VeriPix</text>
+  <text x="370" y="290" fill="#BFDBFE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" letter-spacing="2.2">SEE BEYOND THE PIXELS</text>
+</svg>

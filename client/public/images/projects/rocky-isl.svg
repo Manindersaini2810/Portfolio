@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="rk-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+    <radialGradient id="rk-glow" cx="30%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#rk-bg)" />
+  <rect width="800" height="500" fill="url(#rk-glow)" />
+
+  <!-- Hand / Sign-wave emblem -->
+  <g transform="translate(216, 196)">
+    <rect width="108" height="108" rx="28" fill="#1D4ED8" />
+    <!-- Sound / translation arcs -->
+    <path d="M77 32c6 6 9 14 9 22s-3 16-9 22" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" />
+    <path d="M68 41c3.5 3.5 5 8 5 13s-1.5 9.5-5 13" stroke="#BFDBFE" stroke-width="4" stroke-linecap="round" />
+    <!-- Stylized hand gesture -->
+    <path d="M31 61V37a4.5 4.5 0 0 1 9 0v14m0-21a4.5 4.5 0 0 1 9 0v21m0-15a4.5 4.5 0 0 1 9 0v24c0 12-7 19-16 19-7 0-11-4-14-10l-5-11a4 4 0 0 1 7.2-3.4l2.8 4.4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <text x="356" y="252" fill="#0F1E3D" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2">Rocky</text>
+  <text x="359" y="286" fill="#1D4ED8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" letter-spacing="2.2">ISL TRANSLATOR · 2026</text>
+</svg>
