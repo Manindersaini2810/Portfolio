@@ -5,7 +5,7 @@ import Certificate from '../models/Certificate.js';
 import Project from '../models/Project.js';
 import { fallbackCertificates, fallbackProjects } from '../../client/src/data/fallbackData.js';
 
-try {
+try{
   await connectDatabase();
   await Project.deleteMany({});
   await Certificate.deleteMany({});
@@ -17,6 +17,6 @@ try {
 } catch (error) {
   console.error('Portfolio seed failed:', error);
   process.exitCode = 1;
-} finally {
+}finally {
   await mongoose.disconnect();
 }
