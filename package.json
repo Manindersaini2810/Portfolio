@@ -4,13 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n client,server -c green,blue \"npm:dev:client\" \"npm:dev:server\"",
+    "dev": "vite --config client/vite.config.js --host 0.0.0.0",
     "dev:client": "vite --config client/vite.config.js --host 0.0.0.0",
-    "dev:server": "node --watch server/index.js",
-    "start": "node server/index.js",
-    "build": "npm run build:client",
+    "build": "vite build --config client/vite.config.js",
     "build:client": "vite build --config client/vite.config.js",
-    "seed": "node server/seed/seed.js"
+    "preview": "vite preview --config client/vite.config.js --host 0.0.0.0"
   },
   "dependencies": {
     "concurrently": "^9.1.2",
@@ -19,6 +17,7 @@
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
     "express-validator": "^7.2.1",
+    "framer-motion": "^15.0.3",
     "helmet": "^8.0.0",
     "lucide-react": "^0.344.0",
     "mongoose": "^8.9.5",
