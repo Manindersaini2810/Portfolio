@@ -141,6 +141,11 @@ export default function Contact() {
                 </a>
               </li>
               <li>
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="draw inline-flex gap-1 pb-1 hover:text-blue-200">
+                  Poetry ({site.instagramHandle}) ↗
+                </a>
+              </li>
+              <li>
                 <a href={site.resume} download className="draw inline-flex gap-1 pb-1 hover:text-blue-200">
                   Resume (PDF) ↓
                 </a>
