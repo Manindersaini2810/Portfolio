@@ -375,11 +375,52 @@ html.is-loading:not(.is-leaving) .fade {
   }
 }
 
-/* ── Certificate deck ──────────────────────────────── */
+/* ── 3D Certificate deck (Piyush-Prajapati style) ──── */
+
+.deck {
+  perspective: 1500px;
+}
 
 .deck-dots {
   background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.2px);
   background-size: 22px 22px;
+}
+
+.deck-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.85s var(--ease-out-expo);
+}
+
+.deck[data-live] .deck-tilt {
+  transition: transform 0.14s linear;
+}
+
+.deck-card {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 78%;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.95s var(--ease-out-expo),
+    opacity 0.65s ease,
+    filter 0.65s ease;
+  will-change: transform;
+}
+
+.deck-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(480px circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.55), transparent 42%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.deck[data-live] .deck-glare {
+  opacity: 1;
 }
 
 .deck-bar {
@@ -393,6 +434,11 @@ html.is-loading:not(.is-leaving) .fade {
   to {
     transform: scaleX(1);
   }
+}
+
+.pop-in {
+  animation: pop 0.7s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
 }
 
 /* ── Small utilities ───────────────────────────────── */

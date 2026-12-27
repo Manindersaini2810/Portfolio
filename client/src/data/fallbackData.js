@@ -328,16 +328,38 @@ export const fallbackProjects = [
   },
 ];
 
+export const certGroups = ['All', 'Networking', 'Backend', 'Databases'];
+
 export const fallbackCertificates = [
   {
     title: 'NPTEL: Demystifying Networking',
     issuer: 'NPTEL · IIT Bombay',
     group: 'Networking',
-    date: '2025',
+    date: ' October 2026',
     achievement: 'Elite certificate',
     image: '/images/certificates/nptel.png',
     originalUrl: '/images/certificates/nptelcertification.pdf',
     order: 1,
+  },
+  {
+    title: 'Node.js (Intermediate)',
+    issuer: 'HackerRank',
+    group: 'Backend',
+    date: 'November 2026',
+    achievement: 'Skill certification · ID: B5A8967A5AD7',
+    image: '/images/certificates/hackerrank-nodejs.jpg',
+    originalUrl: '/images/certificates/hackerrank-nodejs.jpg',
+    order: 2,
+  },
+  {
+    title: 'SQL (Basic)',
+    issuer: 'HackerRank',
+    group: 'Databases',
+    date: 'November 2026',
+    achievement: 'Skill certification · ID: E8D90EE1E9F3',
+    image: '/images/certificates/hackerrank-sql.jpg',
+    originalUrl: '/images/certificates/hackerrank-sql.jpg',
+    order: 3,
   },
 ];
 
