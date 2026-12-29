@@ -14,10 +14,20 @@ import { site } from '../data/fallbackData.js';
 
 export function BrandMark({ className = '' }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <rect x="1" y="16" width="18" height="5" rx="2.5" fill="currentColor" opacity="0.28" />
-      <rect x="5" y="9.5" width="18" height="5" rx="2.5" fill="var(--accent)" />
-      <rect x="1" y="3" width="18" height="5" rx="2.5" fill="currentColor" />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="var(--accent)" />
+      <text
+        x="16"
+        y="21"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontFamily="'Bricolage Grotesque', 'Inter', sans-serif"
+        fontSize="13.5"
+        fontWeight="700"
+        letterSpacing="-0.5"
+      >
+        MS
+      </text>
     </svg>
   );
 }

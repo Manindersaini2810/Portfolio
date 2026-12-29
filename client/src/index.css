@@ -643,42 +643,203 @@ html.is-leaving .preloader-inner {
   transition: opacity 0.4s ease, transform 0.75s var(--ease-out-expo);
 }
 
-.preloader-stack {
+/* ── Volumetric 3D Cricket Coin Toss Preloader ────── */
+
+.coin-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 200px;
+  height: 250px;
+  perspective: 820px;
+}
+
+.coin-arc {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  transform-style: preserve-3d;
+  animation: coin-launch 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.coin-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: coin-flip 1.55s cubic-bezier(0.18, 0.88, 0.24, 1) forwards;
+}
+
+/* Stacked rim slices give the coin true physical thickness mid-flip */
+.coin-edge-slice {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #8f5f0e 0deg 4deg,
+    #eab949 4deg 8deg,
+    #b67f17 8deg 12deg
+  );
+  box-shadow: inset 0 0 2px rgba(60, 34, 4, 0.65);
+}
+
+.coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   display: grid;
-  gap: 0.55rem;
+  place-items: center;
+  padding: 10px;
+  overflow: hidden;
 }
 
-.preloader-stack span {
-  display: block;
-  width: clamp(6rem, 15vw, 10rem);
-  height: clamp(1.2rem, 3vw, 2rem);
-  border-radius: 999px;
-  transform: translateX(-45vw);
-  opacity: 0;
-  animation: slab 0.75s var(--ease-out-expo) forwards;
+.coin-heads {
+  transform: translateZ(7px);
+  background: radial-gradient(circle at 30% 25%, #fff5a8 0%, #f5c451 36%, #c98a1c 78%, #8f5c0d 100%);
+  box-shadow:
+    inset 0 0 0 4px #b47d17,
+    inset 0 6px 14px rgba(255, 250, 210, 0.75),
+    inset 0 -8px 16px rgba(113, 63, 18, 0.5),
+    0 18px 34px -10px rgba(0, 0, 0, 0.55);
 }
 
-.preloader-stack span:nth-child(1) {
-  background: rgba(191, 219, 254, 0.45);
-  animation-delay: 0.08s;
+.coin-tails {
+  transform: rotateX(180deg) translateZ(7px);
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #dbeafe 42%, #94a3b8 80%, #475569 100%);
+  box-shadow:
+    inset 0 0 0 4px #64748b,
+    inset 0 6px 14px rgba(255, 255, 255, 0.85),
+    inset 0 -8px 16px rgba(30, 41, 59, 0.45),
+    0 18px 34px -10px rgba(0, 0, 0, 0.55);
 }
 
-.preloader-stack span:nth-child(2) {
-  background: #60a5fa;
-  margin-left: 22%;
-  transform: translateX(45vw);
-  animation-delay: 0.22s;
+.coin-inner-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(110, 71, 11, 0.58);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
 }
 
-.preloader-stack span:nth-child(3) {
-  background: #ffffff;
-  animation-delay: 0.36s;
+.coin-inner-ring--silver {
+  border-color: rgba(51, 65, 85, 0.5);
 }
 
-@keyframes slab {
+.coin-monogram {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #5c3a06;
+  text-shadow: 0 1px 0 rgba(255, 248, 200, 0.78);
+}
+
+.coin-micro {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #6e470b;
+  opacity: 0.88;
+}
+
+.coin-micro--silver {
+  color: #334155;
+}
+
+.coin-shine {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: coin-gleam 0.65s ease-out 1.58s forwards;
+  pointer-events: none;
+}
+
+.coin-shadow {
+  width: 112px;
+  height: 18px;
+  margin-top: 24px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(3, 10, 28, 0.68) 0%, transparent 72%);
+  animation: coin-shadow-scale 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes coin-launch {
+  0% {
+    transform: translateY(14px) scale(0.92);
+  }
+  36% {
+    transform: translateY(-108px) scale(1.08);
+  }
+  76% {
+    transform: translateY(5px) scale(0.98);
+  }
+  88% {
+    transform: translateY(-9px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes coin-flip {
+  0% {
+    transform: rotateY(-18deg) rotateX(0deg) rotateZ(-4deg);
+  }
+  38% {
+    transform: rotateY(22deg) rotateX(900deg) rotateZ(8deg);
+  }
+  78% {
+    transform: rotateY(-12deg) rotateX(1740deg) rotateZ(-3deg);
+  }
+  92% {
+    transform: rotateY(6deg) rotateX(1812deg) rotateZ(1deg);
+  }
+  100% {
+    transform: rotateY(-8deg) rotateX(1800deg) rotateZ(0deg);
+  }
+}
+
+@keyframes coin-shadow-scale {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  36% {
+    transform: scale(0.42);
+    opacity: 0.22;
+  }
+  76% {
+    transform: scale(1.08);
+    opacity: 0.88;
+  }
+  88% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+}
+
+@keyframes coin-gleam {
+  from {
+    transform: translateX(-120%);
+  }
   to {
-    transform: none;
-    opacity: 1;
+    transform: translateX(120%);
   }
 }
 
@@ -706,6 +867,10 @@ html.is-leaving .preloader-inner {
   .float-y,
   .float-y-delay,
   .signal-bar,
+  .coin-arc,
+  .coin-body,
+  .coin-shadow,
+  .coin-shine,
   .pulse::after {
     animation: none !important;
   }
